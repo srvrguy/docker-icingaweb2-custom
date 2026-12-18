@@ -8,7 +8,9 @@ FROM golang:bookworm AS entrypoint
 COPY entrypoint /entrypoint
 
 WORKDIR /entrypoint
-RUN ["go", "build", "."]
+# Build as a static binary so we don't run into potential libc differences with
+# the IcingaWeb2 image
+RUN CGO_ENABLED=0 go build -o /out/entrypoint .
 
 # Grab updated modules for our custom image
 FROM composer:lts AS usr-share
@@ -38,7 +40,7 @@ RUN export DEBIAN_FRONTEND=noninteractive &&\
 	rm -vrf /var/lib/apt/lists/*
 
 # Copy in our patched entrypoint binary.
-COPY --from=entrypoint /entrypoint/entrypoint /entrypoint
+COPY --from=entrypoint /out/entrypoint /entrypoint
 
 # Copy our earlier downloaded updated modules into the base
 COPY --from=usr-share /usr-share/. /usr/share/
