@@ -12,14 +12,14 @@ WORKDIR /entrypoint
 # the IcingaWeb2 image
 RUN CGO_ENABLED=0 go build -o /out/entrypoint .
 
-# Grab updated modules for our custom image
-FROM composer:lts AS usr-share
+# Fetch the pinned Icinga Web 2 modules (see fetch-modules.sh)
+FROM alpine:3.25 AS usr-share
 
-RUN ["mkdir", "/usr-share"]
+RUN apk add --no-cache bash git
+
 WORKDIR /usr-share
-
-COPY get-mods.sh /
-RUN /get-mods.sh snapshot
+COPY fetch-modules.sh /
+RUN /fetch-modules.sh
 
 # Pull our base image in. This instance of the image will be the target to which
 # we apply our modifications
