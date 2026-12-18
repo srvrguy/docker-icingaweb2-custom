@@ -1,0 +1,7 @@
+# Send only the files the Dockerfile COPYs to the build; ignore everything else.
+# If you add a new COPY to the Dockerfile, add its source here with a leading "!".
+*
+
+!entrypoint/
+!fetch-modules.sh
+!xdebug.ini

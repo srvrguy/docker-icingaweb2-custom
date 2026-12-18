@@ -52,7 +52,7 @@ RUN apt-get update &&\
 	apt-get install --no-install-recommends --no-install-suggests -y \
 		curl iputils-ping less vim-tiny wget &&\
 	apt-get clean &&\
-	rm -vrf /var/lib/apt/lists/*
+	rm -rf /var/lib/apt/lists/*
 
 # Copy in our patched entrypoint binary.
 COPY --from=entrypoint /out/entrypoint /entrypoint
@@ -72,7 +72,7 @@ RUN apt-get update &&\
 	apt-get install --no-install-recommends --no-install-suggests -y \
 		php-xdebug &&\
 	apt-get clean &&\
-	rm -vrf /var/lib/apt/lists/*
+	rm -rf /var/lib/apt/lists/*
 
 # Replace the package's Xdebug config with ours (enables step debugging and develop mode)
 COPY xdebug.ini /etc/php/8.2/mods-available/xdebug.ini
