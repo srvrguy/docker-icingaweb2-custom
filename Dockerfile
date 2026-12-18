@@ -29,12 +29,12 @@ USER root
 
 # Upgrade the container packages and then add additional packages via apt.
 # For new packages, keep package names in alphabetical order
-RUN export DEBIAN_FRONTEND=noninteractive ;\
-	apt-get update ;\
-	apt-get upgrade -y ;\
+RUN export DEBIAN_FRONTEND=noninteractive &&\
+	apt-get update &&\
+	apt-get upgrade -y &&\
 	apt-get install --no-install-recommends --no-install-suggests -y \
-		curl iputils-ping less vim-tiny wget ;\
-	apt-get clean ;\
+		curl iputils-ping less vim-tiny wget &&\
+	apt-get clean &&\
 	rm -vrf /var/lib/apt/lists/*
 
 # Copy in our patched entrypoint binary.
@@ -48,10 +48,10 @@ FROM base AS debug
 
 # Additional packages installed via apt.
 # Keep package names in alphabetical order
-RUN apt-get update ;\
+RUN apt-get update &&\
 	apt-get install --no-install-recommends --no-install-suggests -y \
-		php-xdebug ;\
-	apt-get clean ;\
+		php-xdebug &&\
+	apt-get clean &&\
 	rm -vrf /var/lib/apt/lists/*
 
 # Enable XDebug Step Debugging and Develop modes
