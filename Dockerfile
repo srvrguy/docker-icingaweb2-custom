@@ -74,11 +74,8 @@ RUN apt-get update &&\
 	apt-get clean &&\
 	rm -vrf /var/lib/apt/lists/*
 
-# Enable XDebug Step Debugging and Develop modes
-RUN echo "xdebug.mode=develop,debug\nxdebug.client_host=host.docker.internal" >> /etc/php/8.2/mods-available/xdebug.ini
-
-# Xdebug Port
-EXPOSE 9003
+# Replace the package's Xdebug config with ours (enables step debugging and develop mode)
+COPY xdebug.ini /etc/php/8.2/mods-available/xdebug.ini
 
 # Update the owner of the web files so we can edit them inside the container for debugging
 RUN chown -R www-data:www-data /usr/share/icingaweb2
